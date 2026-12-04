@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #070708;
+    color: #f4f3f0;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    letter-spacing: 0.01em;
+    overflow-x: hidden;
+  }
+}
+
+/* Subtle procedural SVG film grain overlay for cinema preview */
+.cinema-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* Smooth compositor-only gimbal camera motion presets for storyboard animatic */
+@keyframes gimbal-push-in {
+  0% {
+    transform: scale(1) translate3d(0%, 0%, 0);
+  }
+  100% {
+    transform: scale(1.09) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+@keyframes gimbal-pull-back {
+  0% {
+    transform: scale(1.1) translate3d(1.5%, -1%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(-1%, 0.5%, 0);
+  }
+}
+
+@keyframes gimbal-pan-right {
+  0% {
+    transform: scale(1.08) translate3d(-2.5%, 0%, 0);
+  }
+  100% {
+    transform: scale(1.08) translate3d(2.5%, -0.5%, 0);
+  }
+}
+
+@keyframes gimbal-tilt-up {
+  0% {
+    transform: scale(1.09) translate3d(0%, 2.5%, 0);
+  }
+  100% {
+    transform: scale(1.04) translate3d(0%, -2%, 0);
+  }
+}
+
+.anim-gimbal-push {
+  animation: gimbal-push-in 5.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.anim-gimbal-pull {
+  animation: gimbal-pull-back 5.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.anim-gimbal-pan {
+  animation: gimbal-pan-right 5.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.anim-gimbal-tilt {
+  animation: gimbal-tilt-up 5.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-gimbal-push,
+  .anim-gimbal-pull,
+  .anim-gimbal-pan,
+  .anim-gimbal-tilt {
+    animation: none;
+    transform: none;
+  }
+}

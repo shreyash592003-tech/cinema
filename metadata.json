@@ -1,0 +1,6 @@
+{
+  "name": "Bobber Cinema",
+  "description": "Cinematic 9:16 vertical motorcycle reel director and storyboard-to-video studio for the matte black Jawa Bobber.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
